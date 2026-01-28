@@ -90,6 +90,9 @@ def _check_nested_chain(
 
 
 def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+    # Add validation for batch_size to prevent unexpected behavior
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
     return list(zip(*repeat(iter(iterable), batch_size)))
 
 
